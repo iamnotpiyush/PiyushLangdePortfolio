@@ -2,8 +2,8 @@
   package = "netlify-plugin-cloudinary"
 
   [plugins.inputs]
-    # Keep this pointing to your local images folder
-    imagesPath = "images"
+    # Replace the text below with your actual Cloud Name
+    cloudName = "dlxaemdvb"
     
-    # If you want to put your images in a specific Cloudinary folder
-    # folder = "portfolio_assets"
+    # This tells the plugin where your images are stored locally
+    imagesPath = "images"

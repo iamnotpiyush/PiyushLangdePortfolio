@@ -2,9 +2,8 @@
   package = "netlify-plugin-cloudinary"
 
   [plugins.inputs]
-    # This tells the plugin to find images in these folders
-    # Replace 'images' with your actual folder name if it's different
-    imagesPath = "images" 
+    # Keep this pointing to your local images folder
+    imagesPath = "images"
     
-    # This automatically adds the optimization you wanted!
-    transformations = "f_auto,q_auto"
+    # If you want to put your images in a specific Cloudinary folder
+    # folder = "portfolio_assets"

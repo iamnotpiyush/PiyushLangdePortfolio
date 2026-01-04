@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinematic Full Screen Burst Intro</title>
+    <style>
+        /* --- CSS STYLING --- */
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial Black', sans-serif;
+        }
+
+        .intro-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Stage 1: The Bold Red 'P' */
+        #logo-letter {
+            color: #E50914; /* Netflix/Cinematic Red */
+            font-size: clamp(150px, 40vw, 400px);
+            font-weight: 900;
+            margin: 0;
+            z-index: 10;
+            position: absolute;
+            pointer-events: none;
+            /* Strong glow to emphasize it as the source */
+            text-shadow: 0 0 30px rgba(229, 9, 20, 0.8);
+            /* Cinematic zoom timing */
+            animation: cinematicZoom 3.2s forwards cubic-bezier(0.5, 0, 0.2, 1);
+        }
+
+        /* Stage 2: The Canvas overlay */
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 5;
+            /* Enhance contrast so colors pop against black */
+            filter: contrast(1.3) saturate(1.2);
+        }
+
+        @keyframes cinematicZoom {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+                filter: blur(25px) brightness(0.5);
+            }
+            30% {
+                opacity: 1;
+                filter: blur(0px) brightness(1.3);
+            }
+            85% {
+                opacity: 1;
+                filter: blur(0px) brightness(1);
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1.5);
+                opacity: 0; /* P vanishes instantly for the burst */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="intro-container">
+        <h1 id="logo-letter">P</h1>
+        <canvas id="canvas"></canvas>
+    </div>
+
+    <script>
+        /* --- JAVASCRIPT ANIMATION --- */
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        // The full color spectrum palette
+        const colors = [
+            '#E50914', // Red
+            '#FF5733', // Vibrant Orange
+            '#FFC300', // Bright Yellow
+            '#33FF57', // Neon Green
+            '#3357FF', // Bright Blue
+            '#8B00FF', // Deep Purple
+            '#FF00FF', // Magenta
+            '#00FFFF'  // Cyan
+        ];
+
+        let particles = [];
+
+        class VerticalBeam {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                // --- KEY CHANGE --- 
+                // X Position: Spread randomly across the ENTIRE screen width
+                this.x = Math.random() * canvas.width;
+                
+                // Y Position: Start near the vertical center (where the P exploded)
+                this.y = canvas.height / 2 + (Math.random() * 100 - 50);
+
+                // Dimensions
+                this.width = Math.random() * 5 + 2; // Slightly thicker lines
+                this.height = Math.random() * 150 + 50;
+
+                // Speed: Very fast vertical velocity
+                this.velocityY = (Math.random() * 60 + 30) * (Math.random() > 0.5 ? 1 : -1);
+                
+                // Appearance
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.alpha = 1;
+                // How quickly they fade out
+                this.decay = Math.random() * 0.02 + 0.008;
+            }
+
+            draw() {
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                
+                // Intense glow effect
+                ctx.shadowBlur = 30;
+                ctx.shadowColor = this.color;
+                
+                // Draw the vertical beam
+                ctx.fillRect(this.x - this.width/2, this.y - this.height/2, this.width, this.height);
+                
+                // Reset shadow for performance
+                ctx.shadowBlur = 0;
+            }
+
+            update() {
+                this.y += this.velocityY;
+                // Cinematic stretch: elongate the beams rapidly as they move
+                this.height *= 1.12; 
+                this.alpha -= this.decay;
+            }
+        }
+
+        function initExplosion() {
+            // INCREASED COUNT: significantly more particles to fill the screen density
+            for (let i = 0; i < 800; i++) {
+                particles.push(new VerticalBeam());
+            }
+        }
+
+        function animate() {
+            // Motion Trails: Use a fairly opaque black to create long, smooth trails
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.25)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Using a reverse loop is sometimes safer when splicing elements out
+            for (let i = particles.length - 1; i >= 0; i--) {
+                let p = particles[i];
+                p.update();
+                p.draw();
+                
+                // Remove dead particles
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+
+            if (particles.length > 0) {
+                requestAnimationFrame(animate);
+            } else {
+                // Clean up finished state
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        // TIMING: Trigger explosion at 3.0s, matching the end of the CSS P animation
+        setTimeout(() => {
+            initExplosion();
+            animate();
+        }, 3000); 
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>

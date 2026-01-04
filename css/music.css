@@ -1,0 +1,174 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #000;
+    color: #fff;
+    /* Removed fixed 100px padding */
+    padding: 40px 20px; 
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 60px auto;
+    text-align: center;
+}
+
+/* Header Quote */
+.header p {
+    font-style: italic;
+    font-size: 1.1rem; /* Slightly smaller for mobile-first */
+    color: #ccc;
+    margin-bottom: 30px;
+}   
+
+h2 {
+    margin-bottom: 20px;
+    font-weight: 600;
+    font-size: 1.8rem;
+}
+
+/* Genre Buttons */
+.genre-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px; /* Tighter gap for mobile */
+    margin-bottom: 40px;
+}
+
+.genre-btn {
+    background-color: #2a2a2a;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    flex-grow: 1; /* Allows buttons to fill space on mobile */
+    max-width: 150px;
+}
+
+.genre-btn:hover {
+    background-color: #444;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+}
+
+/* Album Grid - Responsive */
+.album-grid {
+    display: grid;
+    /* minmax 140px allows for 2 columns on most small phones */
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); 
+    gap: 15px;
+    width: 70%;
+    margin: 0 auto;
+}
+
+.album-card {
+    background-color: #1a1a1a;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    border: 1px solid #333;
+}
+
+.album-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+}
+
+.album-info {
+    padding: 10px;
+    text-align: left;
+}
+
+.album-info h3 {
+    font-size: 0.9rem;
+    margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.album-info p {
+    color: #888;
+    font-size: 0.75rem;
+}
+
+/* Album Hover Effect */
+.album-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 30px rgba(255, 0, 0, 0.2);
+    border-color: #555;
+}
+
+/* --- MOBILE RESPONSIVE QUERIES --- */
+
+/* For Tablets (Screens under 768px) */
+@media (max-width: 768px) {
+    body {
+        padding: 40px 15px;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    .genre-btn {
+        padding: 10px 15px;
+        font-size: 0.85rem;
+    }
+     .album-grid {
+    display: grid;
+    /* minmax 140px allows for 2 columns on most small phones */
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); 
+    gap: 15px;
+    width: 100%;
+    margin: 0 auto;
+}
+}
+
+/* For Small Phones (Screens under 480px) */
+@media (max-width: 480px) {
+    .header p {
+        font-size: 1rem;
+    }
+
+    .album-grid {
+        /* Force 2 columns on very small screens for a Netflix-style look */
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 10px;
+    }
+
+    .genre-grid {
+        /* Horizontal scroll for genres if they don't fit, instead of a long vertical list */
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .genre-btn {
+        flex: 0 0 auto; /* Prevents buttons from shrinking in the scroll view */
+    }
+    .album-grid {
+    display: grid;
+    /* minmax 140px allows for 2 columns on most small phones */
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); 
+    gap: 15px;
+    width: 100%;
+    margin: 0 auto;
+}
+}

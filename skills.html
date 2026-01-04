@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills & Expertise</title>
+    
+    <link rel="stylesheet" href="css/skills.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <script src="js/navbar.js" defer></script>
+    <script src="config.js"></script>
+    <style>
+    /* Force the navbar background to black immediately */
+    custom-navbar {
+        --navbar-bg: #141414;
+    }
+    /* OR, if using the class structure directly via CSS injection */
+    .navbar {
+        background-color: #141414 !important;
+    }
+</style>
+</head>
+<body>
+    <custom-navbar></custom-navbar>
+
+    <div class="container">
+        <h3 class="category-title desc">Programming Language</h3>        
+        <div class="movie-grid" id="programmingGrid"></div>
+    </div>
+    
+    <div class="container2">
+        <h3 class="category-title desc">Database & Design Pattern</h3>
+        <div class="movie-grid" id="backendGrid"></div>
+    </div>
+    
+    <div class="container2">
+        <h3 class="category-title desc">Front End</h3>
+        <div class="movie-grid" id="frontendGrid"></div>
+    </div>
+
+    <script src="js/skills.js"></script>
+
+   
+</body>
+</html>

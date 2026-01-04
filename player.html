@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piyush Langde - Portfolio</title>
+    <link rel="stylesheet" href="css/player.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="js/navbar.js" defer></script>
+    <script src="config.js"></script>
+</head>
+<body>
+
+    <custom-navbar></custom-navbar>
+
+    <header class="hero-wrapper">
+        <div class="video-background">
+            <video id="mainVideo" muted loop playsinline autoplay>
+                <source id="videoSource" src="" type="video/mp4">
+            </video>
+            <div class="overlay-vignette"></div>
+        </div>
+
+        <main class="hero-content">
+            <h1 class="hero-title">Piyush Langde - Software Developer</h1>
+            <p class="hero-description">
+                I enjoy building solution-oriented applications with a focus on beautiful interface designs. I’m passionate about the logic and structure of coding, always striving for elegance and efficiency—whether it be crafting a pixel-perfect UI or architecting clean, scalable logic.   
+            </p>
+            
+            <div class="button-group">
+                <a href="resume.pdf" class="btn btn-white">
+                    <i class="fas fa-play"></i> Resume
+                </a>
+                <a href="https://www.linkedin.com/in/piyush-langde-02324b204/" 
+                   class="btn btn-grey" 
+                   target="_blank" 
+                   rel="noopener noreferrer">
+                    <i class="fas fa-circle-info"></i> LinkedIn
+                </a>
+            </div>
+        </main>
+    </header>
+    
+    <section class="content-section">
+        <h2 class="section-title">Today's Top Picks for you</h2>
+        
+        <div class="card-slider">
+           <div class="movie-card">
+    <a href="skills.html" class="dynamic-link">
+        <img src="images/skills.png" alt="Skills">
+        
+        <span class="play-icon-overlay"></span> 
+
+        <div class="card-details">
+            <h3>Skills & Expertise</h3>
+            <div class="card-meta">
+                <span class="match-score">98% Match</span>
+                <span>Technical</span>
+            </div>
+        </div>
+    </a>
+</div>
+
+            <div class="movie-card">
+                <a href="certificate.html" class="dynamic-link">
+                    <img src="images/certificates.png" alt="Certificates">
+                    <div class="card-details">
+                        <h3>Certifications</h3>
+                        <div class="card-meta">
+                            <span class="match-score">93% Match</span>
+                            <span>Verified</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="movie-card">
+                <a href="projects.html" class="dynamic-link">
+                    <img src="images/project.png" alt="Projects">
+                    <div class="card-details">
+                        <h3>Projects</h3>
+                        <div class="card-meta">
+                            <span class="match-score">95% Match</span>
+                            <span>Development</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="movie-card">
+                <a href="education.html" class="dynamic-link">
+                    <img src="images/education.png" alt="Education">
+                    <div class="card-details">
+                        <h3>Work Experience & Education</h3>
+                        <div class="card-meta">
+                            <span class="match-score">96% Match</span>
+                            <span>Academic</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="movie-card">
+                <a href="acchivements.html" class="dynamic-link">
+                    <img src="images/achievements.png" alt="Education">
+                    <div class="card-details">
+                        <h3>Achievements</h3>
+                        <div class="card-meta">
+                            <span class="match-score">90% Match</span>
+                            <span>Extra Co-Curricular</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+<section class="content-section-2">
+        <h2 class="section-title">Continue Watching for Piyush</h2>
+        
+        <div class="card-slider">
+            <div class="movie-card">
+                <a href="music.html" class="dynamic-link">
+                    <img src="images/music.png" alt="Skills">
+                    <div class="card-details">
+                        <h3>Music</h3>
+                        <div class="card-meta">
+                            <span class="match-score">98% Match</span>
+                            <span>Chill Vibes</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="movie-card">
+                <a href="book.html" class="dynamic-link">
+                    <img src="images/thebooks.png" alt="Certificates">
+                    <div class="card-details">
+                        <h3>Books</h3>
+                        <div class="card-meta">
+                            <span class="match-score">99% Match</span>
+                            <span>Readings</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="movie-card">
+                <a href="aboutme.html" class="dynamic-link">
+                    <img src="images/aboutus.png" alt="Projects">
+                    <div class="card-details">
+                        <h3>About Me</h3>
+                        <div class="card-meta">
+                            <span class="match-score">95% Match</span>
+                            <span>Description</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="movie-card">
+                <a href="contactme.html" class="dynamic-link">
+                    <img src="images/contactme.png" alt="Education">
+                    <div class="card-details">
+                        <h3>Contact Me</h3>
+                        <div class="card-meta">
+                            <span class="match-score">97% Match</span>
+                            <span>Let's connect</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+           
+        </div>
+    </section>
+    <script>
+        // Use DOMContentLoaded to ensure the HTML is fully loaded before running script
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. GET PARAMETERS
+            const urlParams = new URLSearchParams(window.location.search);
+            const userType = urlParams.get('video'); // e.g., "user1"
+            
+            // 2. BACKGROUND VIDEO LOGIC
+            const videoElement = document.getElementById('mainVideo');
+            const sourceElement = document.getElementById('videoSource');
+
+            if (typeof USER_PROFILES !== 'undefined') {
+                const profile = USER_PROFILES[userType] || USER_PROFILES['default'];
+                if (profile && profile.video) {
+                    sourceElement.src = profile.video;
+                    videoElement.load();
+                    console.log("Loaded profile:", userType);
+                }
+            }
+
+            // 3. DYNAMIC LINK LOGIC
+            if (userType) {
+                const dynamicLinks = document.querySelectorAll('.dynamic-link');
+                
+                dynamicLinks.forEach(link => {
+                    const currentHref = link.getAttribute('href');
+                    // Check if link already has a '?' to use '&' instead
+                    const separator = currentHref.includes('?') ? '&' : '?';
+                    link.setAttribute('href', `${currentHref}${separator}video=${userType}`);
+                });
+            }
+
+            // 4. MOBILE MENU LOGIC
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+            const navLinks = document.querySelector('.nav-links');
+
+            if (menuBtn && navLinks) {
+                menuBtn.addEventListener('click', () => {
+                    navLinks.classList.toggle('active');
+                    menuBtn.classList.toggle('active');
+                    
+                    if (menuBtn.classList.contains('active')) {
+                        menuBtn.classList.replace('fa-bars', 'fa-xmark');
+                    } else {
+                        menuBtn.classList.replace('fa-xmark', 'fa-bars');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

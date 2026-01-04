@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work Experience Timeline</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f0f0f;
+            --line-color: #ffffff;
+            --blue-card: #b40811;
+            --white-card: #e0e0e0;
+            --text-dark: #1a1a1a;
+            --text-light: #ffffff;
+            --dot-blue: #b40811;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            margin: 0;
+            padding: 50px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            margin-bottom: 60px;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        /* The actual timeline container */
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* The vertical line */
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 3px;
+            background-color: var(--line-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1.5px;
+        }
+
+        /* Container around content */
+        .container {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        /* The circles on the timeline */
+        .container::after {
+            content: '👜'; /* Briefcase emoji as per image */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            right: -20px;
+            background-color: var(--dot-blue);
+            border: 4px solid var(--line-color);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        .container1 {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        /* The circles on the timeline */
+        .container1::after {
+            content: '🏫'; /* Briefcase emoji as per image */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            right: -20px;
+            background-color: var(--dot-blue);
+            border: 4px solid var(--line-color);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        /* Place the container to the left */
+        .left {
+            left: 0;
+            text-align: right;
+        }
+
+        /* Place the container to the right */
+        .right {
+            left: 50%;
+            text-align: left;
+        }
+
+        /* Fix the circle for containers on the right side */
+        .right::after {
+            left: -20px;
+        }
+
+        /* The actual content boxes */
+        .content {
+            padding: 20px;
+            border-radius: 6px;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .content.blue {
+            background-color: var(--blue-card);
+            color: white;
+        }
+
+        .content.white {
+            background-color: var(--white-card);
+            color: var(--text-dark);
+        }
+
+        /* Heading styles */
+        .content h2 {
+            margin: 0 0 5px 0;
+            font-size: 1.1rem;
+        }
+
+        .content h3 {
+            margin: 0 0 15px 0;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        /* Tech stack line */
+        .tech-stack {
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* Bullet points */
+        .details {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        .details li {
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        /* Date styles */
+        .date {
+            position: absolute;
+            top: 25px;
+            font-size: 0.85rem;
+            color: #aaa;
+            width: 200px;
+        }
+
+        .left .date {
+            left: calc(100% + 40px);
+            text-align: left;
+        }
+
+        .right .date {
+            right: calc(100% + 40px);
+            text-align: right;
+        }
+
+        /* Responsive styling for Mobile */
+        @media screen and (max-width: 768px) {
+            .timeline::after {
+                left: 31px;
+            }
+
+            .container {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+                text-align: left !important;
+            }
+
+            .container::after {
+                left: 11px;
+                right: auto;
+            }
+
+              .container1 {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+                text-align: left !important;
+            }
+
+            .container1::after {
+                left: 11px;
+                right: auto;
+            }
+            .right {
+                left: 0%;
+            }
+
+            .date {
+                position: relative;
+                top: 0;
+                left: 0 !important;
+                margin-bottom: 10px;
+                width: 100%;
+                display: block;
+            }
+        }
+    </style>
+     <script src="js/navbar.js" defer></script>
+    <script src="config.js"></script>
+</head>
+<body>
+    <custom-navbar></custom-navbar>
+
+    <h1>🗓️ Work Experience & Education Timeline</h1>
+
+    <div class="timeline">
+        <div class="container left">
+            <span class="date">Feb 2024 - Present</span>
+            <div class="content blue">
+                <h2>Software Engineer 💻</h2>
+                <h3>Fendahl Technology</h3>
+<span class="tech-stack" style="display: block; text-align: justify;">
+    👨🏻‍💻Currently serving as a Software Engineer at Fendahl Technology. I focus on developing scalable software solutions and enhancing application performance. I am also actively involved in collaborating with cross-functional teams to deliver high-quality, user-centric features.
+</span>
+            </div>
+        </div>
+
+        <div class="container1 right">
+            <span class="date">Jun 2020 - May 2024</span>
+            <div class="content white">
+                <h2>Bachelor of Technology 👷🏻‍♂️</h2>
+                <h3>Yeshwantrao Chavan College of Engineering - YCCE</h3>
+                <span class="tech-stack">🤖 Electronic & Telecommunication Engineering</span>
+                <ul class="details">
+                    <li>🎓 Graduated in Electronics & Telecommunication Engineering with a CGPA of 8.05</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="container1 left">
+            <span class="date">June 2018 - June 2020</span>
+            <div class="content white">
+                <h2>Higher Secondary Certificate 🏗️</h2>
+                <h3>Bhartiya Krishi Vidyalaya</h3>
+                <span class="tech-stack"><span class="tech-stack">🎯 Completed Higher Secondary Education(12th) at Bhartiya Krishi Vidyalaya in 2020, securing 78.40%.</span></span>
+                
+            </div>
+        </div>
+
+        <div class="container1 right">
+            <span class="date">March 2018</span>
+            <div class="content white">
+                <h2>Secondary School Certificate 🏗️</h2>
+                <h3>ST. John's High School</h3>
+<span class="tech-stack">🚀 Completed Secondary Education(10th) at St. John's High School in 2018, securing 88.40%.</span>                
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>         

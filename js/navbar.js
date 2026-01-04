@@ -188,11 +188,30 @@ class MyNavbar extends HTMLElement {
             });
         }
 
-        // Profile logic
+        
+
+        // --- UPDATED PROFILE & POSTER LOGIC ---
         if (typeof USER_PROFILES !== 'undefined' && navProfileImg) {
             const profile = USER_PROFILES[userType] || USER_PROFILES['default'];
+            
+            // 1. Update Navbar Profile Icon
             navProfileImg.src = profile.icon;
             navProfileImg.style.border = `2px solid ${profile.color}`;
+
+            // 2. Automatically Update Background Video & Poster (if they exist on page)
+            const mainVideo = document.getElementById('mainVideo');
+            const videoSource = document.getElementById('videoSource');
+
+            if (mainVideo && videoSource) {
+                // Generate Poster URL by changing .mp4 to .jpg in the Cloudinary link
+                const posterUrl = profile.video.replace('.mp4', '.jpg').replace('/upload/', '/upload/f_auto,q_auto/');
+                
+                mainVideo.setAttribute('poster', posterUrl);
+                videoSource.src = profile.video;
+                
+                mainVideo.load(); // Refresh player to show poster/new video
+                mainVideo.play().catch(e => console.log("Autoplay prevented:", e));
+            }
         }
 
         const toggleMenu = () => {
